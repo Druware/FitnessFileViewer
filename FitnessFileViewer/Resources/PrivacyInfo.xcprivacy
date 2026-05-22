@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- This app does not track users across apps or websites -->
+    <key>NSPrivacyTracking</key>
+    <false/>
+    <key>NSPrivacyTrackingDomains</key>
+    <array/>
+    <!-- This app does not collect any data -->
+    <key>NSPrivacyCollectedDataTypes</key>
+    <array/>
+    <!-- No privacy-sensitive APIs are accessed.
+         The app reads only user-selected .gpx/.fit files and renders them locally.
+         No network requests are made. No user location is accessed. -->
+    <key>NSPrivacyAccessedAPITypes</key>
+    <array/>
+</dict>
+</plist>

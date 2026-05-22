@@ -1,0 +1,5 @@
+// macOS-specific build settings
+// Applied only to macOS configurations via project.yml
+
+CODE_SIGN_ENTITLEMENTS = FitnessFileViewer/FitnessFileViewer.entitlements
+ENABLE_HARDENED_RUNTIME = YES
