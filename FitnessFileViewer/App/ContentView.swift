@@ -60,6 +60,15 @@ struct ContentView: View {
             }
         }
     }
+#elseif os(visionOS)
+    @ViewBuilder
+    private var platformRoot: some View {
+        if vm.activity == nil {
+            WelcomeView { showPicker = true }
+        } else {
+            VisionOSActivityView(vm: vm, showPicker: $showPicker)
+        }
+    }
 #else
     @ViewBuilder
     private var platformRoot: some View {
@@ -154,6 +163,60 @@ struct MacActivityView: View {
             ToolbarItem(placement: .primaryAction) {
                 Button("Open File…") { showPicker = true }
             }
+        }
+    }
+}
+#endif
+
+// MARK: - visionOS layout (NavigationSplitView)
+
+#if os(visionOS)
+struct VisionOSActivityView: View {
+    @ObservedObject var vm: ActivityViewModel
+    @Binding var showPicker: Bool
+
+    @AppStorage("unitSystem") private var unitSystem: UnitSystem = .metric
+
+    var body: some View {
+        NavigationSplitView {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    SummaryStatsView(activity: vm.activity)
+                        .padding([.horizontal, .top], 16)
+                        .padding(.bottom, 12)
+                    Divider()
+                    ChartsView(
+                        elevationPoints:  vm.elevationPoints,
+                        speedPoints:      vm.speedPoints,
+                        heartRatePoints:  vm.heartRatePoints,
+                        powerPoints:      vm.powerPoints,
+                        cadencePoints:    vm.cadencePoints,
+                        lapMinutes:       vm.lapBoundaryMinutes,
+                        lapDistancesKm:   vm.lapBoundaryDistancesKm
+                    )
+                    .padding(16)
+                }
+            }
+            .navigationTitle(vm.activity?.activityName ?? "Activity")
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Picker("Units", selection: $unitSystem) {
+                        Text("km").tag(UnitSystem.metric)
+                        Text("mi").tag(UnitSystem.imperial)
+                    }
+                    .pickerStyle(.segmented)
+                    .frame(width: 80)
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        showPicker = true
+                    } label: {
+                        Image(systemName: "folder.badge.plus")
+                    }
+                }
+            }
+        } detail: {
+            MapRouteView(coordinates: vm.routeCoordinates, region: vm.mapRegion)
         }
     }
 }
